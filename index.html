@@ -1,245 +1,530 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090a10" />
-    <meta name="description" content="Get Ubstream for Android. Discover movies, shows, and anime in one place." />
-    <title>Ubstream — Your next watch starts here</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #090a10;
-        --panel: #11131c;
-        --panel-bright: #171923;
-        --text: #f5f5f7;
-        --muted: #a5a6b4;
-        --red: #e50914;
-        --line: rgba(255, 255, 255, .1);
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnyFilm APK Download - Stream Anything Anywhere | Official Site</title>
+  <meta name="description" content="Download the latest AnyFilm APK for Android. Stream crystal-clear movies, shows, and live content with zero buffering. Free forever and built for speed.">
+  <meta name="keywords" content="AnyFilm, AnyFilm APK, AnyFilm download, streaming app, Android APK, free movies, live sports">
+  <meta name="theme-color" content="#E50914">
+  <meta name="google-site-verification" content="XAml0kqN1VK8E4zYPq-z32k2nQilsLf1EjsVBzKaVVk" />
+  <link rel="canonical" href="index.html">
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.5;
-      }
-      a { color: inherit; text-decoration: none; }
-      .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-      .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em; }
-      .brand img { width: 38px; height: 38px; border-radius: 12px; }
-      .top-link { color: var(--muted); font-size: .92rem; transition: color .2s; }
-      .top-link:hover { color: var(--text); }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anyfilm.pages.dev/">
+  <meta property="og:title" content="AnyFilm APK - Stream Anything Anywhere">
+  <meta property="og:description" content="Crystal-clear streaming with zero buffering. Movies, shows, and live content — all in one powerful app built for speed.">
+  <meta property="og:image" content="/assets/images/logo.png">
 
-      .hero {
-        position: relative;
-        display: grid;
-        grid-template-columns: 1.1fr .9fr;
-        align-items: center;
-        gap: 52px;
-        min-height: 570px;
-        padding: 58px 0 76px;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 480px;
-        height: 480px;
-        right: -90px;
-        top: 35px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(229, 9, 20, .2), rgba(229, 9, 20, 0) 68%);
-        filter: blur(14px);
-      }
-      .eyebrow { color: #ff757c; font-size: .78rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-      h1 { max-width: 620px; margin: 18px 0; font-size: clamp(3rem, 7vw, 5.45rem); line-height: .99; letter-spacing: -.075em; }
-      h1 span { color: var(--red); }
-      .lead { max-width: 510px; margin: 22px 0 30px; color: var(--muted); font-size: 1.1rem; }
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-      .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 21px; border: 1px solid transparent; border-radius: 13px; font-weight: 720; transition: transform .2s, background .2s, border-color .2s; }
-      .button:hover { transform: translateY(-2px); }
-      .button-primary { background: var(--red); box-shadow: 0 10px 32px rgba(229, 9, 20, .22); }
-      .button-primary:hover { background: #f31b25; }
-      .button-secondary { border-color: var(--line); background: rgba(255, 255, 255, .035); color: #dedee5; }
-      .button-secondary:hover { border-color: rgba(255, 255, 255, .25); }
-      .download-icon { font-size: 1.15rem; }
-      .version-note { margin-top: 15px; color: #777987; font-size: .82rem; }
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
 
-      .preview-wrap { display: flex; justify-content: center; align-items: center; min-height: 400px; }
-      .phone {
-        position: relative;
-        width: 258px;
-        height: 438px;
-        padding: 9px;
-        border: 1px solid rgba(255,255,255,.2);
-        border-radius: 36px;
-        background: linear-gradient(145deg, #343540, #11121a 32%, #252630);
-        box-shadow: 0 32px 80px rgba(0,0,0,.55), 0 0 0 8px rgba(255,255,255,.025);
-        transform: rotate(3deg);
-      }
-      .screen { height: 100%; overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #171923, #0c0d13); padding: 21px 15px; }
-      .screen-top { display: flex; justify-content: space-between; align-items: center; color: white; font-size: .72rem; font-weight: 720; }
-      .screen-top b { font-size: .92rem; letter-spacing: -.04em; }
-      .screen-top b span { color: var(--red); }
-      .search { height: 28px; margin: 16px 0; padding: 6px 10px; border-radius: 8px; background: #242631; color: #858795; font-size: .58rem; }
-      .screen-label { margin: 14px 0 9px; color: white; font-size: .72rem; font-weight: 720; }
-      .poster-row { display: flex; gap: 8px; }
-      .poster { flex: 1; height: 122px; border-radius: 9px; background: linear-gradient(150deg, #885046, #34202e 55%, #161722); position: relative; overflow: hidden; }
-      .poster:nth-child(2) { background: linear-gradient(145deg, #55726e, #263d48 55%, #171a22); }
-      .poster:nth-child(3) { background: linear-gradient(145deg, #b28a55, #63413c 50%, #201b29); }
-      .poster::before { content: ""; position: absolute; width: 62px; height: 100px; left: 18%; bottom: -25px; border-radius: 50% 50% 15% 15%; background: linear-gradient(160deg, rgba(255,255,255,.38), rgba(13,14,20,.9)); filter: blur(1px); }
-      .poster:nth-child(2)::before { left: 28%; background: linear-gradient(160deg, #a8aaa1, #20232b); }
-      .poster:nth-child(3)::before { left: 12%; background: linear-gradient(160deg, #e3bd82, #29202b); }
-      .poster-title { position: absolute; z-index: 1; left: 7px; right: 4px; bottom: 7px; color: white; font-size: .48rem; font-weight: 700; text-shadow: 0 1px 5px #000; }
-      .continue { height: 76px; display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid rgba(255,255,255,.06); border-radius: 10px; background: #171923; }
-      .continue-art { width: 66px; height: 54px; border-radius: 6px; background: linear-gradient(130deg, #a25343, #392638 55%, #131722); }
-      .continue-info { color: white; font-size: .55rem; font-weight: 700; }
-      .continue-info small { display: block; margin-top: 4px; color: #9698a5; font-size: .45rem; font-weight: 500; }
-      .progress { width: 110px; height: 3px; margin-top: 7px; border-radius: 3px; background: #444651; }
-      .progress::after { content: ""; display: block; width: 58%; height: 100%; border-radius: inherit; background: var(--red); }
-      .phone-badge { position: absolute; right: -37px; bottom: 51px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(20,21,30,.9); color: #dedee5; font-size: .75rem; box-shadow: 0 15px 36px rgba(0,0,0,.35); transform: rotate(-3deg); }
-      .phone-badge strong { color: #fff; }
+  <!-- Google Fonts: Outfit (Display & Headings) + Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-      .features { padding: 46px 0 78px; border-top: 1px solid var(--line); }
-      .section-heading { margin: 0 0 26px; font-size: 1.45rem; letter-spacing: -.04em; }
-      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .feature { min-height: 154px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
-      .feature-icon { display: grid; width: 36px; height: 36px; place-items: center; margin-bottom: 15px; border-radius: 11px; background: rgba(229,9,20,.12); color: #ff656c; font-size: 1.05rem; }
-      .feature h3 { margin: 0 0 5px; font-size: .98rem; }
-      .feature p { margin: 0; color: var(--muted); font-size: .84rem; }
-      .install { margin-bottom: 70px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-      .install h2 { margin: 0 0 5px; font-size: 1.25rem; letter-spacing: -.04em; }
-      .install p { margin: 0; color: var(--muted); font-size: .9rem; }
-      footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: #777987; font-size: .8rem; }
-      footer a:hover { color: var(--text); }
-      :focus-visible { outline: 2px solid #ff757c; outline-offset: 4px; }
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-      @media (max-width: 760px) {
-        .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 48px; }
-        .hero-copy { text-align: center; }
-        .lead { margin-left: auto; margin-right: auto; }
-        .actions { justify-content: center; }
-        .preview-wrap { min-height: 410px; }
-        .hero::before { top: 420px; right: 50%; transform: translateX(50%); }
-        .feature-grid { grid-template-columns: 1fr; }
-        .feature { min-height: unset; }
-        .install { align-items: flex-start; flex-direction: column; }
-      }
-      @media (max-width: 420px) {
-        .shell { width: min(100% - 28px, 1080px); }
-        .top-link { font-size: .82rem; }
-        .button { width: 100%; }
-        .phone { transform: scale(.92) rotate(3deg); }
-        .phone-badge { right: -23px; }
-        footer { flex-direction: column; gap: 8px; }
-      }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    </style>
-  </head>
-  <body>
-    <header class="shell topbar">
-      <a class="brand" href="#top" aria-label="Ubstream home">
-        <img src="assets/ubstream-icon.png" alt="" />
-        <span>Ubstream</span>
+  <!-- Ambient Glow Effects (like netplayapk.in) -->
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-hero-center"></div>
+
+  <!-- Sticky Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html#" class="brand-logo">
+        <img src="assets/images/app-logo.png" alt="AnyFilm App Logo" class="brand-app-icon">
+        <span class="logo-text">ANY<span class="text-red">FILM</span></span>
       </a>
-      <a class="top-link" href="#download">Get the app ↓</a>
-    </header>
 
-    <main id="top" class="shell">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow">Movies · Series · Anime</div>
-          <h1 id="hero-title">Your next watch starts <span>here.</span></h1>
-          <p class="lead">Meet Ubstream: a thoughtful Android experience for discovering what to watch and settling in for the story.</p>
-          <div class="actions">
-            <a class="button button-primary" id="download" href="https://github.com/faisaljs/Ubstream/releases/download/v1.0/Ubstream.apk">
-              <span class="download-icon" aria-hidden="true">↓</span> Download for Android
-            </a>
-            <a class="button button-secondary" href="#features-title">Explore features ↓</a>
-          </div>
-          <p class="version-note">Latest version <span id="version">1.0</span> · Android 7.0 and up</p>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#features">FEATURES</a>
+        <a href="index.html#screenshots">SCREENSHOTS</a>
+        <a href="index.html#security">SECURITY</a>
+        <a href="index.html#how-to-install">INSTALL</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="https://t.me/+xN7hvZDjY2cwNjdl" target="_blank" rel="noopener" class="nav-tg-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+          TELEGRAM
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-download-btn btn-download-trigger" data-download>
+          DOWNLOAD
+        </button>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Exact NetPlay Layout) -->
+  <section class="hero-section" id="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+
+        <!-- Status Pill -->
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>NOW AVAILABLE ON ANDROID</span>
         </div>
 
-        <div class="preview-wrap" aria-label="Illustration of the Ubstream app on a phone">
-          <div class="phone">
-            <div class="screen">
-              <div class="screen-top"><b>ub<span>stream</span></b><span>⌕　◉</span></div>
-              <div class="search">⌕　 Search movies, shows, anime...</div>
-              <div class="screen-label">Trending now</div>
-              <div class="poster-row">
-                <div class="poster"><span class="poster-title">THE LAST VOYAGE</span></div>
-                <div class="poster"><span class="poster-title">AFTER THE FALL</span></div>
-                <div class="poster"><span class="poster-title">WILD HORIZON</span></div>
-              </div>
-              <div class="screen-label">Continue watching</div>
-              <div class="continue">
-                <div class="continue-art"></div>
-                <div class="continue-info">The Silent City<small>Season 1 · Episode 4</small><div class="progress"></div></div>
-              </div>
-              <div class="screen-label">Find your next favorite</div>
-              <div class="poster-row">
-                <div class="poster" style="height:76px"><span class="poster-title">NORTH STAR</span></div>
-                <div class="poster" style="height:76px"><span class="poster-title">RED PLANET</span></div>
-                <div class="poster" style="height:76px"><span class="poster-title">BLUE HOUR</span></div>
-              </div>
+        <!-- Headline -->
+        <h1 class="hero-title">
+          STREAM<br>
+          ANYTHING<br>
+          <span class="hero-title-red">ANYWHERE</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="hero-subtitle">
+          AnyFilm brings you crystal-clear streaming with zero buffering. Movies, shows, and live content — all in one powerful app built for speed.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta-row">
+          <button class="btn btn-red btn-download-trigger" data-download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>DOWNLOAD FREE APK</span>
+          </button>
+
+          <a href="https://t.me/+xN7hvZDjY2cwNjdl" target="_blank" rel="noopener" class="btn btn-outline-tg">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+            <span>JOIN TELEGRAM</span>
+          </a>
+        </div>
+
+        <!-- Social Proof Stats -->
+        <div class="hero-stats-row">
+          <div class="stat-block">
+            <span class="stars">★★★★★</span>
+            <span class="stat-text">4.9 Rating</span>
+          </div>
+          <span class="stat-sep">•</span>
+          <div class="stat-block">
+            <span class="stat-bold">2M+</span>
+            <span class="stat-text">Downloads</span>
+          </div>
+          <span class="stat-sep">•</span>
+          <div class="stat-block">
+            <span class="stat-bold">Free Forever</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero Phone Mockup (with Real AnyFilm Screenshot) -->
+      <div class="hero-phone-col">
+        <div class="netplay-phone">
+          <div class="phone-speaker-island">
+            <div class="camera-lens"></div>
+          </div>
+
+          <div class="phone-screen-container">
+            <img src="assets/images/screenshots/home-screen.png" alt="AnyFilm App Interface" class="phone-screen-img">
+            <div class="phone-screen-glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTT & Providers Marquee Strip -->
+  <section class="ticker-strip">
+    <div class="ticker-label">CURATED ACROSS TOP ENTERTAINMENT PLATFORMS</div>
+    <div class="ticker-wrapper">
+      <div class="ticker-inner">
+        <div class="ticker-item"><img src="assets/icons/ic_ott_netflix.png" alt="Netflix"> Netflix</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_prime.png" alt="Prime Video"> Prime Video</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_disney.png" alt="Disney+"> Disney+ Hotstar</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_crunchyroll.png" alt="Crunchyroll"> Crunchyroll</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_appletv.png" alt="Apple TV+"> Apple TV+</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_hbo.png" alt="HBO Max"> HBO Max</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_moviebox.png" alt="MovieBox"> MovieBox</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_castle.png" alt="Castle"> Castle</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_anifam.png" alt="AniFam"> AniFam</div>
+      </div>
+      <!-- Duplicate for infinite loop -->
+      <div class="ticker-inner" aria-hidden="true">
+        <div class="ticker-item"><img src="assets/icons/ic_ott_netflix.png" alt="Netflix"> Netflix</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_prime.png" alt="Prime Video"> Prime Video</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_disney.png" alt="Disney+"> Disney+ Hotstar</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_crunchyroll.png" alt="Crunchyroll"> Crunchyroll</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_appletv.png" alt="Apple TV+"> Apple TV+</div>
+        <div class="ticker-item"><img src="assets/icons/ic_ott_hbo.png" alt="HBO Max"> HBO Max</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_moviebox.png" alt="MovieBox"> MovieBox</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_castle.png" alt="Castle"> Castle</div>
+        <div class="ticker-item"><img src="assets/icons/ic_provider_anifam.png" alt="AniFam"> AniFam</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="badge-tag">POWERFUL FEATURES</div>
+        <h2 class="section-heading">Why Choose AnyFilm?</h2>
+        <p class="section-desc">Designed from the ground up for ultimate performance, zero buffering, and crystal-clear playback.</p>
+      </div>
+
+      <div class="features-cards-grid">
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Zero Buffering</h3>
+          <p>Multi-source streaming algorithms connect you directly to the fastest regional CDN mirrors for instant playback.</p>
+        </div>
+
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+          </div>
+          <h3>4K UHD & HDR Playback</h3>
+          <p>Experience pristine visuals with adaptive bitrate streaming supporting 4K UHD, 1080p, 720p, and 480p data saver mode.</p>
+        </div>
+
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h3>Segmented Downloader</h3>
+          <p>Download movies and entire series with up to 32 concurrent thread connections to watch offline anywhere.</p>
+        </div>
+
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <h3>Global Live TV & Sports</h3>
+          <p>Access thousands of live TV channels across multiple countries (873+ channels in India alone). Stream live cricket, football, racing, entertainment, and kids channels worldwide.</p>
+        </div>
+
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Multi-Audio & Dubs</h3>
+          <p>Seamlessly switch audio tracks between native releases and localized dubs (Hindi, English, Tamil, Telugu) on the fly.</p>
+        </div>
+
+        <div class="f-card">
+          <div class="f-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 8v8"/></svg>
+          </div>
+          <h3>Free Forever • No Ads</h3>
+          <p>No disruptive popup advertisements, no subscriptions, and no forced logins. Just pure entertainment built for speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots / UI Showcase -->
+  <section class="section bg-darker" id="screenshots">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="badge-tag">INTERFACE</div>
+        <h2 class="section-heading">App Screenshots</h2>
+        <p class="section-desc">Clean, dark-mode design optimized for AMOLED displays and effortless navigation.</p>
+      </div>
+
+      <!-- 3 Mobile Screens (Phone Mockups) -->
+      <div class="screens-phone-grid">
+        <!-- Phone 1: Home Feed -->
+        <div class="phone-showcase-item">
+          <div class="mini-phone-device">
+            <div class="mini-phone-notch"></div>
+            <div class="mini-phone-screen">
+              <img src="assets/images/screenshots/home-screen.png" alt="AnyFilm Home Feed" class="mini-screen-img">
             </div>
-            <div class="phone-badge"><strong>Made for Android</strong><br />Ready when you are</div>
+          </div>
+          <div class="phone-caption">
+            <h4>Home & OTT Explorer</h4>
+            <p>Unified feed with curated titles from Netflix, Prime Video, Disney+, Zee5, and Crunchyroll.</p>
           </div>
         </div>
-      </section>
 
-      <section class="features" aria-labelledby="features-title">
-        <h2 class="section-heading" id="features-title">Everything you need for movie night</h2>
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">⌕</div>
-            <h3>Find something good</h3>
-            <p>Browse and search movies, series, and anime from one home.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">♡</div>
-            <h3>Your list, your history</h3>
-            <p>Keep favorites close and pick up where you left off.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">▶</div>
-            <h3>A player that fits</h3>
-            <p>Enjoy playback controls, subtitle options, and audio choices.</p>
-          </article>
+        <!-- Phone 2: Live TV -->
+        <div class="phone-showcase-item">
+          <div class="mini-phone-device">
+            <div class="mini-phone-notch"></div>
+            <div class="mini-phone-screen">
+              <img src="assets/images/screenshots/livetv-screen.png" alt="AnyFilm Global Live TV Channels" class="mini-screen-img">
+            </div>
+          </div>
+          <div class="phone-caption">
+            <h4>Global Live TV (Multi-Country)</h4>
+            <p>873+ channels in India alone, plus international feeds across USA, UK & worldwide with zero subscriptions.</p>
+          </div>
         </div>
-      </section>
 
-      <section class="install" aria-labelledby="install-title">
+        <!-- Phone 3: Search -->
+        <div class="phone-showcase-item">
+          <div class="mini-phone-device">
+            <div class="mini-phone-notch"></div>
+            <div class="mini-phone-screen">
+              <img src="assets/images/screenshots/search-screen.png" alt="AnyFilm Smart Search" class="mini-screen-img">
+            </div>
+          </div>
+          <div class="phone-caption">
+            <h4>Smart Trending Search</h4>
+            <p>Real-time trending anime and movie rankings with instant search filtering.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Landscape Video Player Showcase -->
+      <div class="player-showcase-banner">
+        <div class="player-device-frame">
+          <img src="assets/images/screenshots/player-screen.png" alt="AnyFilm Media3 ExoPlayer UI" class="player-screen-img">
+        </div>
+        <div class="player-showcase-info">
+          <div class="player-badges-row">
+            <span class="badge-tag">MEDIA3 EXOPLAYER</span>
+            <span class="pill-badge pill-red">1080P FULL HD</span>
+            <span class="pill-badge">HINDI & MULTI-AUDIO DUBS</span>
+          </div>
+          <h3>Cinematic Video Player with Native Dubs</h3>
+          <p>Enjoy buttery-smooth 60fps playback with touch swipe gestures for brightness & volume, native audio switcher (Hindi, English, Tamil), Picture-in-Picture (PiP), and crisp anti-aliased canvas subtitles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section (NetPlay style) -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="badge-tag badge-green">100% SAFE & VERIFIED</div>
+        <h2 class="section-heading">Security & Privacy First</h2>
+        <p class="section-desc">AnyFilm is built clean with zero spyware, no device tracking, and no invasive permissions.</p>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-card">
+          <div class="sec-icon sec-green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>Google Play Protect Clean</h3>
+          <p>Scanned and verified with zero detections. Installs smoothly without malware or risk warnings.</p>
+        </div>
+
+        <div class="security-card">
+          <div class="sec-icon sec-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>No Root Required</h3>
+          <p>AnyFilm runs completely in user mode without requiring root access, custom ROMs, or system modifications.</p>
+        </div>
+
+        <div class="security-card">
+          <div class="sec-icon sec-amber">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>No Tracking & No Ads</h3>
+          <p>We do not collect personal data, phone numbers, or viewing habits. No external ad trackers included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Install (3 Steps) -->
+  <section class="section bg-darker" id="how-to-install">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="badge-tag">STEP-BY-STEP</div>
+        <h2 class="section-heading">How to Install AnyFilm APK</h2>
+        <p class="section-desc">Get up and streaming on your phone or Android TV in three quick steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">01</div>
+          <h3>Download APK</h3>
+          <p>Tap the <strong>Download Free APK</strong> button to save <code>AnyFilm APK v<span data-version>latest</span></code> directly to your device storage.</p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">02</div>
+          <h3>Enable Unknown Sources</h3>
+          <p>If prompted by your browser or Android OS, tap <em>Settings</em> and enable <strong>"Allow from this source"</strong>.</p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">03</div>
+          <h3>Install & Stream</h3>
+          <p>Open the downloaded APK and tap <strong>Install</strong>. Once completed, launch AnyFilm and enjoy unlimited streaming!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="section" id="faq">
+    <div class="container max-w-720">
+      <div class="section-title-wrap">
+        <div class="badge-tag">FAQ</div>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <p class="section-desc">Common questions regarding AnyFilm installation and features.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-card">
+          <button class="faq-toggle">
+            <span>Is AnyFilm APK really free to use?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Yes, AnyFilm is 100% free with no monthly subscription fees, locked tiers, or hidden microtransactions.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-toggle">
+            <span>Is it safe to install on my phone?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Yes. AnyFilm contains no adware, viruses, or spyware. It passes Google Play Protect checks and requires no root access.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-toggle">
+            <span>Can I use AnyFilm on Smart TV or Firestick?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Yes, you can cast any video directly to your Smart TV via Google Cast or DLNA. You can also sideload the APK onto Android TV boxes and Fire OS devices.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-toggle">
+            <span>How do I get future updates?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>AnyFilm has a built-in update check that alerts you whenever a new release is available. You can also join our official Telegram channel for update releases.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-toggle">
+            <span>Can I download movies to watch offline?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Yes! AnyFilm features a high-speed segmented download engine with 1-32 concurrent threads to download full movies and seasons to your local storage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Telegram Community Banner -->
+  <section class="section-banner">
+    <div class="container">
+      <div class="banner-box">
+        <div class="banner-content">
+          <div class="badge-tag badge-red">COMMUNITY</div>
+          <h2>Join Our Telegram Channel</h2>
+          <p>Get instant updates, request new movies, report issues, and chat with fellow streamers.</p>
+          <div class="banner-actions">
+            <button class="btn btn-red btn-download-trigger" data-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>DOWNLOAD APK (v<span data-version>latest</span>)</span>
+            </button>
+            <a href="https://t.me/+xN7hvZDjY2cwNjdl" target="_blank" rel="noopener" class="btn btn-outline-tg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+              <span>JOIN TELEGRAM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <a href="index.html#" class="brand-logo">
+          <img src="assets/images/app-logo.png" alt="AnyFilm App Logo" class="brand-app-icon">
+          <span class="logo-text">ANY<span class="text-red">FILM</span></span>
+        </a>
+        <p>Crystal-clear streaming on Android with zero buffering.</p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#how-to-install">How to Install</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="https://t.me/+xN7hvZDjY2cwNjdl" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="disclaimer-text">
+        Disclaimer: AnyFilm is a third-party media aggregator client that indexes publicly accessible feeds. AnyFilm does not host, store, or upload media files on its servers. All media content and trademarks belong to their respective owners.
+      </p>
+      <div class="footer-copy-line">
+        <span>&copy; 2026 AnyFilm. All rights reserved.</span>
+        <a href="index.html#hero" class="back-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Pop-up Modal -->
+  <div class="modal-backdrop" id="download-modal">
+    <div class="modal-popup">
+      <button class="close-modal" id="close-modal">&times;</button>
+
+      <div class="modal-top">
+        <img src="assets/images/logo.png" alt="AnyFilm" class="modal-icon">
         <div>
-          <h2 id="install-title">Ready to press play?</h2>
-          <p>Download the APK, open it on your Android device, and follow the install prompts.</p>
+          <h3>Downloading AnyFilm APK</h3>
+          <span class="modal-tag">Version <span data-version>latest</span> • Android APK • Free</span>
         </div>
-        <a class="button button-primary" id="download-bottom" href="https://github.com/faisaljs/Ubstream/releases/download/v1.0/Ubstream.apk">Download Ubstream ↓</a>
-      </section>
-    </main>
+      </div>
 
-    <footer class="shell">
-      <span>© <span id="year"></span> Ubstream</span>
-      <span>Made for Android</span>
-    </footer>
+      <div class="download-notice">
+        <div class="download-anim-arrow">↓</div>
+        <div>
+          <strong id="download-status" role="status">Loading the latest release…</strong>
+          <p>If the download didn't start, <a href="#" id="manual-download-link" class="red-link">click here to download manually</a>.</p>
+        </div>
+      </div>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-      fetch("./version.json", { cache: "no-store" })
-        .then((response) => response.ok ? response.json() : Promise.reject())
-        .then((release) => {
-          if (release.versionName) document.getElementById("version").textContent = release.versionName;
-          if (release.downloadUrl) {
-            document.getElementById("download").href = release.downloadUrl;
-            document.getElementById("download-bottom").href = release.downloadUrl;
-          }
-        })
-        .catch(() => {});
-    </script>
-  </body>
+      <div class="qr-download-block">
+        <div class="qr-frame">
+          <div id="qrcode-box"></div>
+        </div>
+        <div class="qr-info">
+          <h4>Scan with Phone Camera</h4>
+          <p>Scan this QR code to download <strong>AnyFilm APK v<span data-version>latest</span></strong> directly onto your mobile phone.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions-bar">
+        <a href="https://t.me/+xN7hvZDjY2cwNjdl" target="_blank" rel="noopener" class="modal-tg-btn">
+          Join Telegram for Updates
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-popup" id="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
 </html>
