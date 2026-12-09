@@ -1,7 +1,6 @@
 /* ==========================================================================
    AnyFilm Official Website Stylesheet
-   Directly modeled after NetPlay (netplayapk.in) & Hikari (hikariapp.cc)
-   Color Palette: Pure OLED Dark (#090A0F) with Crimson Red (#E50914)
+   OLED Dark (#090A0F) + Crimson Red (#E50914)
    ========================================================================== */
 
 :root {
@@ -16,14 +15,14 @@
   --red-glow: rgba(229, 9, 20, 0.45);
 
   --text-white: #ffffff;
-  --text-gray: #9ba1b0;
-  --text-muted: #5d6373;
+  --text-gray: #a8aebe;
+  --text-muted: #8b91a1;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-red: rgba(229, 9, 20, 0.35);
 
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -33,7 +32,9 @@
   --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base Styles */
+/* ==========================================================================
+   Reset / Base
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -46,25 +47,79 @@ html {
   background-color: var(--bg-black);
   color: var(--text-white);
   line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
 }
 
 img {
+  max-width: 100%;
+  height: auto;
   -webkit-user-drag: none;
-  user-drag: none;
-  pointer-events: auto;
 }
 
-/* Ambient Radial Glows (matching NetPlay screenshot) */
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #ffffff;
+  /* Editable/selectable: install steps must be copyable */
+  user-select: text;
+}
+
+/* ==========================================================================
+   Skip link (keyboard accessibility)
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 10000;
+  display: inline-block;
+  background: var(--red-primary);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: top var(--transition);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Focus visibility — visible ring for keyboard users only
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--red-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Suppress focus ring on the dialog container itself (focus trap target) */
+.modal-popup:focus,
+.modal-popup:focus-visible {
+  outline: none;
+}
+
+/* ==========================================================================
+   Ambient Radial Glows
+   ========================================================================== */
 .ambient-glow {
   position: absolute;
   border-radius: 50%;
@@ -89,7 +144,9 @@ img {
   background: radial-gradient(circle, rgba(229, 9, 20, 0.12) 0%, transparent 70%);
 }
 
-/* Container */
+/* ==========================================================================
+   Layout / Container / Typography
+   ========================================================================== */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -115,7 +172,6 @@ img {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Section Title Wrappers */
 .section-title-wrap {
   text-align: center;
   max-width: 650px;
@@ -124,6 +180,7 @@ img {
 
 .badge-tag {
   display: inline-block;
+  font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -164,7 +221,7 @@ img {
 }
 
 /* ==========================================================================
-   Header / Navbar
+   Navbar
    ========================================================================== */
 .navbar {
   position: sticky;
@@ -184,6 +241,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
 .brand-logo {
@@ -191,6 +249,7 @@ img {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  color: inherit;
 }
 
 .brand-app-icon {
@@ -279,19 +338,31 @@ img {
   background: transparent;
   border: none;
   cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .mobile-toggle span {
   display: block;
   width: 24px;
   height: 2px;
-  background: #fff;
+  background: #ffffff;
   margin: 5px 0;
-  transition: var(--transition);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ==========================================================================
-   Hero Section (NetPlay Layout)
+   Hero
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -312,6 +383,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -408,10 +480,10 @@ img {
   transform: translateY(-2px);
 }
 
-/* Stats Row */
 .hero-stats-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   font-size: 0.9rem;
   color: var(--text-gray);
@@ -433,12 +505,16 @@ img {
   color: #ffffff;
 }
 
+.stat-text {
+  color: var(--text-gray);
+}
+
 .stat-sep {
   color: var(--text-muted);
 }
 
 /* ==========================================================================
-   Hero Phone Mockup (NetPlay exact style)
+   Hero Phone Mockup
    ========================================================================== */
 .hero-phone-col {
   display: flex;
@@ -448,6 +524,7 @@ img {
 .netplay-phone {
   width: 310px;
   height: 620px;
+  max-width: 100%;
   background: #000000;
   border-radius: 44px;
   border: 7px solid #202430;
@@ -505,7 +582,7 @@ img {
 }
 
 /* ==========================================================================
-   Ticker Marquee Strip
+   Ticker Marquee
    ========================================================================== */
 .ticker-strip {
   background: #06070a;
@@ -517,6 +594,7 @@ img {
 
 .ticker-label {
   text-align: center;
+  font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -535,6 +613,7 @@ img {
   gap: 48px;
   padding-right: 48px;
   animation: marquee-anim 28s linear infinite;
+  will-change: transform;
 }
 
 @keyframes marquee-anim {
@@ -556,14 +635,15 @@ img {
   width: 22px;
   height: 22px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Features Cards
+   Features
    ========================================================================== */
 .features-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 24px;
 }
 
@@ -609,7 +689,7 @@ img {
 }
 
 /* ==========================================================================
-   Screenshots Section (Clean Phone Mockups + Landscape Player)
+   Screenshots
    ========================================================================== */
 .screens-phone-grid {
   display: grid;
@@ -627,6 +707,7 @@ img {
 
 .mini-phone-device {
   width: 260px;
+  max-width: 100%;
   height: 520px;
   background: #000000;
   border-radius: 36px;
@@ -691,7 +772,7 @@ img {
   margin: 0 auto;
 }
 
-/* Featured Landscape Video Player Banner */
+/* Featured Landscape Player */
 .player-showcase-banner {
   margin-top: 60px;
   background: var(--bg-card);
@@ -736,8 +817,29 @@ img {
 .player-badges-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 16px;
+}
+
+.pill-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-gray);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+.pill-red {
+  color: #ff6b6b;
+  background: rgba(229, 9, 20, 0.15);
+  border-color: rgba(229, 9, 20, 0.4);
 }
 
 .player-showcase-info h3 {
@@ -755,24 +857,12 @@ img {
   line-height: 1.7;
 }
 
-@media (max-width: 992px) {
-  .screens-phone-grid {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-  .player-showcase-banner {
-    grid-template-columns: 1fr;
-    padding: 24px;
-    gap: 24px;
-  }
-}
-
 /* ==========================================================================
-   Security Section
+   Security
    ========================================================================== */
 .security-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
 }
 
@@ -794,7 +884,7 @@ img {
 }
 
 .sec-green { background: rgba(34, 197, 94, 0.12); color: #22c55e; }
-.sec-blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+.sec-blue  { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
 .sec-amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
 
 .security-card h3 {
@@ -810,14 +900,12 @@ img {
   line-height: 1.6;
 }
 
-
-
 /* ==========================================================================
-   Installation Steps
+   Install Steps
    ========================================================================== */
 .steps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
 }
 
@@ -851,7 +939,7 @@ img {
 }
 
 /* ==========================================================================
-   FAQ Section
+   FAQ — buttons now live inside <h3> wrappers
    ========================================================================== */
 .faq-list {
   display: flex;
@@ -866,11 +954,21 @@ img {
   overflow: hidden;
 }
 
+/* Reset the h3 wrapper so it visually disappears and the button carries the styling */
+.faq-card h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  line-height: inherit;
+}
+
 .faq-toggle {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 18px 22px;
   background: transparent;
   border: none;
@@ -880,15 +978,27 @@ img {
   font-weight: 700;
   text-align: left;
   cursor: pointer;
+  transition: background var(--transition);
+}
+
+.faq-toggle:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.faq-toggle:focus-visible {
+  outline: 2px solid var(--red-primary);
+  outline-offset: -2px;
 }
 
 .faq-icon {
   font-size: 1.25rem;
   color: var(--text-gray);
-  transition: transform var(--transition);
+  transition: transform var(--transition), color var(--transition);
+  flex-shrink: 0;
 }
 
-.faq-card.active .faq-icon {
+.faq-card.active .faq-icon,
+.faq-toggle[aria-expanded="true"] .faq-icon {
   transform: rotate(45deg);
   color: var(--red-primary);
 }
@@ -907,7 +1017,7 @@ img {
 }
 
 /* ==========================================================================
-   Telegram Banner
+   Telegram Community Banner
    ========================================================================== */
 .section-banner {
   padding: 50px 0 90px;
@@ -948,7 +1058,7 @@ img {
 }
 
 /* ==========================================================================
-   Site Footer
+   Footer
    ========================================================================== */
 .site-footer {
   background: #040507;
@@ -1005,6 +1115,8 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -1016,17 +1128,18 @@ img {
 }
 
 .back-link:hover {
-  color: #fff;
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   Modal & QR
+   Download Modal
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -1034,7 +1147,7 @@ img {
   padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: var(--transition);
+  transition: opacity var(--transition), visibility var(--transition);
 }
 
 .modal-backdrop.active {
@@ -1048,6 +1161,8 @@ img {
   border-radius: var(--radius-lg);
   max-width: 480px;
   width: 100%;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
   padding: 30px;
   position: relative;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(229, 9, 20, 0.2);
@@ -1059,12 +1174,21 @@ img {
   right: 16px;
   background: rgba(255, 255, 255, 0.08);
   border: none;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  color: #fff;
-  font-size: 1.25rem;
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+}
+
+.close-modal:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .modal-top {
@@ -1078,6 +1202,7 @@ img {
   width: 44px;
   height: 44px;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .modal-top h3 {
@@ -1094,7 +1219,7 @@ img {
 
 .download-notice {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   background: rgba(229, 9, 20, 0.12);
   border: 1px solid rgba(229, 9, 20, 0.3);
@@ -1108,6 +1233,7 @@ img {
   color: var(--red-primary);
   font-weight: 900;
   animation: bounce 1.2s infinite;
+  line-height: 1.4;
 }
 
 @keyframes bounce {
@@ -1123,6 +1249,7 @@ img {
 .download-notice p {
   font-size: 0.8rem;
   color: var(--text-gray);
+  margin-top: 4px;
 }
 
 .red-link {
@@ -1145,13 +1272,14 @@ img {
 .qr-frame {
   width: 100px;
   height: 100px;
-  background: #fff;
+  background: #ffffff;
   padding: 6px;
   border-radius: 8px;
   flex-shrink: 0;
 }
 
-.qr-frame img {
+.qr-frame img,
+.qr-frame canvas {
   width: 100%;
   height: 100%;
   display: block;
@@ -1186,13 +1314,15 @@ img {
   text-decoration: underline;
 }
 
-/* Toast */
+/* ==========================================================================
+   Toast
+   ========================================================================== */
 .toast-popup {
   position: fixed;
   bottom: 24px;
   right: 24px;
   background: #10b981;
-  color: #fff;
+  color: #ffffff;
   padding: 12px 20px;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -1201,7 +1331,7 @@ img {
   transform: translateY(100px);
   opacity: 0;
   visibility: hidden;
-  transition: var(--transition);
+  transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
   z-index: 2000;
 }
 
@@ -1222,7 +1352,8 @@ img {
   }
 
   .hero-subtitle {
-    margin: 0 auto 30px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-cta-row {
@@ -1231,6 +1362,17 @@ img {
 
   .hero-stats-row {
     justify-content: center;
+  }
+
+  .screens-phone-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .player-showcase-banner {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 24px;
   }
 }
 
@@ -1247,6 +1389,7 @@ img {
     border-bottom: 1px solid var(--border-subtle);
     transform: translateY(-150%);
     transition: transform var(--transition);
+    z-index: 99;
   }
 
   .nav-links.active {
@@ -1269,77 +1412,68 @@ img {
   .footer-nav {
     justify-content: center;
   }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .qr-download-block {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-section {
+    padding: 50px 18px 70px;
+  }
+
+  .netplay-phone {
+    width: 260px;
+    height: 520px;
+  }
+
+  .mini-phone-device {
+    width: 220px;
+    height: 440px;
+  }
+
+  .modal-popup {
+    padding: 24px 20px;
+  }
 }
 
 /* ==========================================================================
-   🔒 DevTools Lockout Screen Overlay
+   Reduced motion
    ========================================================================== */
-#devtools-lockout-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999999;
-  background: #06070a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 
-.devtools-locked > *:not(#devtools-lockout-overlay) {
-  filter: blur(24px) grayscale(100%);
-  pointer-events: none !important;
-  user-select: none !important;
-}
+  html {
+    scroll-behavior: auto;
+  }
 
-.lockout-box {
-  background: #11141e;
-  border: 2px solid var(--red-primary);
-  border-radius: var(--radius-lg);
-  padding: 45px 35px;
-  text-align: center;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: 0 0 80px rgba(229, 9, 20, 0.45), 0 25px 60px rgba(0, 0, 0, 0.9);
-  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  .ticker-inner {
+    animation: none;
+  }
 
-@keyframes popIn {
-  from { transform: scale(0.92); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
+  .status-dot {
+    animation: none;
+  }
 
-.lockout-icon {
-  font-size: 3.5rem;
-  margin-bottom: 16px;
-  animation: pulse-icon 1.5s infinite;
-}
+  .download-anim-arrow {
+    animation: none;
+  }
 
-@keyframes pulse-icon {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-.lockout-box h2 {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-.lockout-box p {
-  font-size: 0.95rem;
-  color: var(--text-gray);
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-
-.lockout-instruction {
-  background: rgba(229, 9, 20, 0.15);
-  border: 1px solid rgba(229, 9, 20, 0.4);
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  color: #ff6b6b;
-  font-size: 0.92rem;
-  font-weight: 700;
+  .f-card:hover,
+  .btn-red:hover,
+  .btn-outline-tg:hover,
+  .mini-phone-device:hover,
+  .brand-logo:hover .brand-app-icon {
+    transform: none;
+  }
 }
