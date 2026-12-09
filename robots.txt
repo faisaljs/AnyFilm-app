@@ -15,4 +15,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://anyfilmapp.pages.dev/sitemap.xml
+Sitemap: https://anyfilm.live/sitemap.xml
