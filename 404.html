@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — AnyFilm</title>
+  <meta name="description" content="The page you requested does not exist.">
+  <meta name="theme-color" content="#E50914">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
+
+  <!-- Sticky Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/app-logo.png" alt="AnyFilm App Logo" class="brand-app-icon" width="36" height="36">
+        <span class="logo-text">ANY<span class="text-red">FILM</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="features.html">FEATURES</a>
+        <a href="screenshots.html">SCREENSHOTS</a>
+        <a href="security.html">SECURITY</a>
+        <a href="install.html">INSTALL</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://t.me/anyfilmplus" target="_blank" rel="noopener noreferrer" class="nav-tg-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+          TELEGRAM
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="nav-download-btn">DOWNLOAD</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page">
+    <div>
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 class="section-heading">Page Not Found</h1>
+      <p class="section-desc" style="margin-bottom: 30px;">The page you requested doesn't exist or has moved.</p>
+      <a href="index.html" class="btn btn-red">Back to Home</a>
+      <a href="download.html" class="btn btn-outline-tg" style="margin-left: 8px;">Download AnyFilm</a>
+    </div>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/images/app-logo.png" alt="AnyFilm App Logo" class="brand-app-icon" width="36" height="36" loading="lazy" decoding="async">
+          <span class="logo-text">ANY<span class="text-red">FILM</span></span>
+        </a>
+        <p>Crystal-clear streaming on Android with zero buffering.</p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="features.html">Features</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="security.html">Security</a>
+        <a href="install.html">How to Install</a>
+        <a href="faq.html">FAQ</a>
+        <a href="download.html">Download</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://t.me/anyfilmplus" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="disclaimer-text">
+        Disclaimer: AnyFilm is a third-party media aggregator client that indexes publicly accessible feeds. AnyFilm does not host, store, or upload media files on its servers. All media content and trademarks belong to their respective owners.
+      </p>
+      <div class="footer-copy-line">
+        <span>&copy; 2026 AnyFilm. All rights reserved.</span>
+        <a href="#" class="back-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

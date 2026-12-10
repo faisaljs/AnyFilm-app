@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /version.json
 
-# AI crawlers — allowed (GEO visibility depends on them)
+# Explicit AI crawler allows. Redundant today — the wildcard above already
+# permits them. Kept as forward insurance so a future wildcard restriction
+# (path blocks, rate limits) doesn't accidentally lock out AI crawlers.
+
 User-agent: GPTBot
 Allow: /
 

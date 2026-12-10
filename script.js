@@ -13,6 +13,11 @@
  *   6. Modal is a real dialog: focus trap, inert background, focus restore.
  *   7. QR is generated client-side — no api.qrserver.com request, no IP leak
  *      contradicting the "No Tracking" copy.
+ *   8. Changelog and version-code elements rendered from the release manifest.
+ *
+ * The script is shared across all 10 pages. Every page-level feature is
+ * guarded — the modal, QR, changelog and version-code renderers simply
+ * no-op on pages that lack those elements.
  */
 
 // ============================================================================
@@ -25,6 +30,7 @@
 const FALLBACK_RELEASE = {
   versionName: '1.0',
   versionCode: 1,
+  changelog: '• Add new locations & fix location switching\n• Add new MovieBox categories\n• Fix Live TV & add AnyFilm TV\n• Add Auto-Next episode playback\n• Hold video screen to fast-forward at 2x speed\n• Bug fixes & performance improvements',
   downloadUrl: 'https://github.com/faisaljs/AnyFilm-app/releases/download/v1.0/AnyFilm.apk',
 };
 
@@ -302,18 +308,21 @@ const QR = (() => {
 // 3. Page wiring
 // ============================================================================
 document.addEventListener('DOMContentLoaded', () => {
-  const downloadTriggers = document.querySelectorAll('[data-download]');
-  const downloadModal = document.getElementById('download-modal');
-  const modalPopup = downloadModal ? downloadModal.querySelector('.modal-popup') : null;
-  const closeModalBtn = document.getElementById('close-modal');
-  const mobileToggle = document.getElementById('mobile-toggle');
-  const navLinks = document.getElementById('nav-links');
-  const faqToggles = document.querySelectorAll('.faq-toggle');
-  const qrBox = document.getElementById('qrcode-box');
 
-  const versionLabels = document.querySelectorAll('[data-version]');
-  const manualDownloadLink = document.getElementById('manual-download-link');
-  const downloadStatus = document.getElementById('download-status');
+  // --- Element lookups (all guarded; pages differ) -------------------------
+  const downloadTriggers   = document.querySelectorAll('[data-download]');
+  const downloadModal      = document.getElementById('download-modal');
+  const modalPopup         = downloadModal ? downloadModal.querySelector('.modal-popup') : null;
+  const closeModalBtn      = document.getElementById('close-modal');
+  const mobileToggle       = document.getElementById('mobile-toggle');
+  const navLinks           = document.getElementById('nav-links');
+  const faqToggles         = document.querySelectorAll('.faq-toggle');
+  const qrBoxes            = document.querySelectorAll('#qrcode-box');
+  const versionLabels      = document.querySelectorAll('[data-version]');
+  const versionCodeLabels  = document.querySelectorAll('[data-version-code]');
+  const changelogLabels    = document.querySelectorAll('[data-changelog]');
+  const manualDownloadLinks = document.querySelectorAll('#manual-download-link');
+  const downloadStatuses   = document.querySelectorAll('#download-status');
   const VERSION_MANIFEST_URL = new URL('./version.json', document.baseURI);
 
   let lastTrigger = null;
@@ -341,16 +350,29 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('[AnyFilm] Using baked-in release; manifest load failed:', err.message);
     }
 
+    paintRelease();
+  }
+
+  // ------------------------------------------------------------------------
+  // Paint the release into every element on the page that shows it
+  // ------------------------------------------------------------------------
+  function paintRelease() {
     versionLabels.forEach(el => { el.textContent = latestRelease.versionName; });
-    if (manualDownloadLink) manualDownloadLink.href = latestRelease.downloadUrl;
-    if (downloadStatus) downloadStatus.textContent = 'Latest APK ready to download.';
-    renderQr();
+    versionCodeLabels.forEach(el => { el.textContent = latestRelease.versionCode ?? '1'; });
+    changelogLabels.forEach(el => {
+      if (latestRelease.changelog) el.textContent = latestRelease.changelog;
+    });
+    manualDownloadLinks.forEach(a => { a.href = latestRelease.downloadUrl; });
+    downloadStatuses.forEach(el => {
+      el.textContent = `Latest APK ready to download (v${latestRelease.versionName}).`;
+    });
+    qrBoxes.forEach(renderQrInto);
   }
 
   // ------------------------------------------------------------------------
   // QR — client-side, no external API
   // ------------------------------------------------------------------------
-  function renderQr() {
+  function renderQrInto(qrBox) {
     if (!qrBox) return;
     if (qrBox.dataset.url === latestRelease.downloadUrl) return;
 
@@ -429,8 +451,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openModal() {
-    renderQr();
     if (!downloadModal) return;
+    qrBoxes.forEach(renderQrInto);
     downloadModal.classList.add('active');
     document.body.style.overflow = 'hidden';
     inertSiblings(true);
@@ -456,9 +478,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    if (downloadStatus) {
-      downloadStatus.textContent = `AnyFilm v${latestRelease.versionName} download started.`;
-    }
+    downloadStatuses.forEach(el => {
+      el.textContent = `AnyFilm v${latestRelease.versionName} download started.`;
+    });
   }
 
   downloadTriggers.forEach(btn => {
@@ -537,10 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Boot
   // ------------------------------------------------------------------------
   // Render the fallback immediately — the page never depends on the fetch.
-  versionLabels.forEach(el => { el.textContent = latestRelease.versionName; });
-  if (manualDownloadLink) manualDownloadLink.href = latestRelease.downloadUrl;
-  if (downloadStatus) downloadStatus.textContent = 'Latest APK ready to download.';
-  renderQr();
+  paintRelease();
 
   // Upgrade from manifest if available.
   loadLatestRelease();

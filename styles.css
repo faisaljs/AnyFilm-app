@@ -69,7 +69,6 @@ code {
   padding: 2px 6px;
   border-radius: 4px;
   color: #ffffff;
-  /* Editable/selectable: install steps must be copyable */
   user-select: text;
 }
 
@@ -111,7 +110,6 @@ code {
   border-radius: 4px;
 }
 
-/* Suppress focus ring on the dialog container itself (focus trap target) */
 .modal-popup:focus,
 .modal-popup:focus-visible {
   outline: none;
@@ -295,6 +293,11 @@ code {
   color: #ffffff;
 }
 
+/* Current-page nav indicator */
+.nav-links a[aria-current="page"] {
+  color: var(--red-primary);
+}
+
 .nav-tg-link {
   display: inline-flex;
   align-items: center;
@@ -313,6 +316,7 @@ code {
 }
 
 .nav-download-btn {
+  display: inline-block;
   background: var(--red-primary);
   color: #ffffff;
   border: none;
@@ -322,6 +326,7 @@ code {
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
+  text-decoration: none;
   cursor: pointer;
   transition: all var(--transition);
   box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
@@ -362,7 +367,7 @@ code {
 }
 
 /* ==========================================================================
-   Hero
+   Hero (index only)
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -939,7 +944,7 @@ code {
 }
 
 /* ==========================================================================
-   FAQ — buttons now live inside <h3> wrappers
+   FAQ — buttons inside <h3> wrappers
    ========================================================================== */
 .faq-list {
   display: flex;
@@ -954,7 +959,6 @@ code {
   overflow: hidden;
 }
 
-/* Reset the h3 wrapper so it visually disappears and the button carries the styling */
 .faq-card h3 {
   margin: 0;
   font-size: inherit;
@@ -1339,6 +1343,196 @@ code {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
+}
+
+/* ==========================================================================
+   Subpage hero + breadcrumb
+   ========================================================================== */
+.page-hero {
+  padding: 70px 24px 60px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-hero .container {
+  max-width: 780px;
+}
+
+.breadcrumb {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--text-gray);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--red-primary);
+}
+
+.breadcrumb > * + *::before {
+  content: ' / ';
+  color: var(--text-muted);
+  margin: 0 6px;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text-muted);
+}
+
+/* Teaser link */
+.teaser-wrap {
+  text-align: center;
+}
+
+.teaser-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  margin-top: 28px;
+}
+
+.teaser-link:hover {
+  color: var(--red-hover);
+}
+
+.teaser-link::after {
+  content: ' →';
+}
+
+/* Mini FAQ (home teaser) */
+.mini-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.mini-faq-item h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.mini-faq-item p {
+  font-size: 0.92rem;
+  color: var(--text-gray);
+  line-height: 1.65;
+}
+
+/* Legal pages */
+.legal-page .container {
+  max-width: 780px;
+}
+
+.legal-page h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 36px 0 12px;
+}
+
+.legal-page h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 24px 0 8px;
+}
+
+.legal-page p,
+.legal-page li {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.legal-page ul {
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.legal-page code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #ffffff;
+  user-select: text;
+}
+
+/* Download page card */
+.download-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-red);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(229, 9, 20, 0.15);
+}
+
+.download-card .changelog {
+  text-align: left;
+  background: #08090e;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 24px 0;
+  font-size: 0.88rem;
+  color: var(--text-gray);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.download-card .changelog h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* 404 */
+.error-page {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.error-page .error-code {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 900;
+  color: var(--red-primary);
+  line-height: 1;
+  margin-bottom: 20px;
 }
 
 /* ==========================================================================
