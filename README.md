@@ -2,6 +2,8 @@
 
 AnyFilm is an Android entertainment app for discovering and watching movies, TV shows, anime, and live TV in one place.
 
+[![Discord](https://api.weblutions.com/discord/invite/VQAGvbuG6e)](https://discord.gg/VQAGvbuG6e)
+
 ## Features
 
 - **Movies, series, and anime** — browse titles from multiple content categories and sources.
