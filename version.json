@@ -1,7 +1,7 @@
 {
-  "versionName": "1.2",
-  "versionCode": 3,
+  "versionName": "2.1",
+  "versionCode": 12,
   "forceUpdate": true,
   "changelog": "• Add new MX Player provider\n• Add custom DNS (DNS over HTTPS) & speed test\n• Improve video player & controls\n• Add 18+ content warning\n• Add notifications for updates & new releases\n• Bug fixes & performance improvements",
-  "downloadUrl": "https://github.com/faisaljs/AnyFilm-app/releases/download/v1.2/AnyFilm.apk"
+  "downloadUrl": "https://github.com/faisaljs/AnyFilm-app/releases/download/v2.1/AnyFilm.apk"
 }
