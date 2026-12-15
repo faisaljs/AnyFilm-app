@@ -1,5 +1,13 @@
 # AnyFilm
 
+<p align="center">
+  <img src="assets/images/app-logo.png" alt="AnyFilm Logo" width="150" height="150" style="border-radius: 20px;"/>
+</p>
+
+<p align="center">
+  <strong>The Ultimate All-in-One Entertainment Streaming Client for Android</strong>
+</p>
+
 AnyFilm is an Android entertainment app for discovering and watching movies, TV shows, anime, and live TV in one place.
 
 [![Discord](https://api.weblutions.com/discord/invite/VQAGvbuG6e)](https://discord.gg/VQAGvbuG6e)
