@@ -27,9 +27,9 @@ AnyFilm is an Android entertainment app for discovering and watching movies, TV 
 
 Download the latest APK from the [GitHub Releases](https://github.com/faisaljs/AnyFilm-app/releases) page.
 
-Current release: **v1.0**
+Current release: **v1.1**
 
-[Download AnyFilm v1.0](https://github.com/faisaljs/AnyFilm-app/releases/download/v1.0/AnyFilm.apk)
+[Download AnyFilm v1.1](https://github.com/faisaljs/AnyFilm-app/releases/download/v1.1/AnyFilm.apk)
 
 ## Installation
 
