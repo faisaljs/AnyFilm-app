@@ -1,7 +1,7 @@
 {
-  "versionName": "1.2",
-  "versionCode": 3,
+  "versionName": "1.3",
+  "versionCode": 4,
   "forceUpdate": true,
-  "changelog": "• Add Music provider\n• Fix MovieBox playback, Ranking & All sections\n• Add external download path & multi-quality download picker\n• Improve download pause/resume & cancel\n• Add PikaShow as OTT and move MX Player\n• Improve Watch Page, episode navigation, More details & subtitles\n• Improve Next button & search suggestions\n• Add 18+ filter & improve Live TV",
-  "downloadUrl": "https://github.com/faisaljs/AnyFilm-app/releases/download/v1.2/AnyFilm.apk"
+  "changelog": "• Fix download\n• Fix MovieBox 15 min video\n• Improve MovieBox provider\n• Change logo",
+  "downloadUrl": "https://github.com/faisaljs/AnyFilm-app/releases/download/v1.3/AnyFilm.apk"
 }
