@@ -31,7 +31,7 @@ const FALLBACK_RELEASE = {
   versionName: '1.0',
   versionCode: 1,
   changelog: '• Add new locations & fix location switching\n• Add new MovieBox categories\n• Fix Live TV & add AnyFilm TV\n• Add Auto-Next episode playback\n• Hold video screen to fast-forward at 2x speed\n• Bug fixes & performance improvements',
-  downloadUrl: 'https://github.com/faisaljs/AnyFilm-app/releases/download/v1.1/AnyFilm.apk',
+  downloadUrl: 'https://github.com/faisaljs/AnyFilm-app/releases/download/v1.3/AnyFilm.apk',
 };
 
 let latestRelease = { ...FALLBACK_RELEASE };

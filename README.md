@@ -1,7 +1,7 @@
 # AnyFilm
 
 <p align="center">
-  <img src="assets/images/app-logo.png" alt="AnyFilm Logo" width="150" height="150" style="border-radius: 20px;"/>
+  <img src="assets/images/any-logo.png" alt="AnyFilm Logo" width="150" height="150" style="border-radius: 20px;"/>
 </p>
 
 <p align="center">
@@ -27,9 +27,9 @@ AnyFilm is an Android entertainment app for discovering and watching movies, TV 
 
 Download the latest APK from the [GitHub Releases](https://github.com/faisaljs/AnyFilm-app/releases) page.
 
-Current release: **v1.1**
+Current release: **v1.3**
 
-[Download AnyFilm v1.1](https://github.com/faisaljs/AnyFilm-app/releases/download/v1.1/AnyFilm.apk)
+[Download AnyFilm v1.3](https://github.com/faisaljs/AnyFilm-app/releases/download/v1.3/AnyFilm.apk)
 
 ## Installation
 
